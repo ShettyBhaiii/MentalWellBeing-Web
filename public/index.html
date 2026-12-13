@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Mental Well-Being</title>
+<meta name="claude:search" content="A student mental well-being app prototype with a home screen of six tiles: daily mood tracking, stress management with a breathing exercise, a support chatbot, peer support groups, counselling booking and emergency helplines. Looks like a colourful mobile app in a phone frame. Also called a mental health app or wellness tracker.">
+<style>
+:root{--bg:#eef3fb;--card:#fff;--ink:#12275a;--mute:#5a6a8f;--line:#c9d6f0;--bar:#dbe7fb;--y:#fdeebd;--b:#cfe1fb;--g:#d3f1d2;--p:#e6d5fb;--c:#c5f1f4;--r:#fcc9d6;--acc:#e8475f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1226;--card:#16213f;--ink:#e8eefc;--mute:#9fb0d6;--line:#2a3a66;--bar:#1b2850;--y:#4a4120;--b:#1f3a66;--g:#1f4a2f;--p:#3d2a63;--c:#1b4a52;--r:#5a2536}}
+:root[data-theme="dark"]{--bg:#0b1226;--card:#16213f;--ink:#e8eefc;--mute:#9fb0d6;--line:#2a3a66;--bar:#1b2850;--y:#4a4120;--b:#1f3a66;--g:#1f4a2f;--p:#3d2a63;--c:#1b4a52;--r:#5a2536}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;height:100%;display:flex;flex-direction:column;background:var(--card)}
+header{background:var(--bar);padding:14px 18px;display:flex;align-items:center;gap:12px}
+header .logo{font-size:44px}
+header h1{margin:0;font-size:22px;line-height:1.1}
+header p{margin:2px 0 0;font-style:italic;color:var(--mute);font-size:14px}
+main{flex:1;overflow-y:auto;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:2px solid var(--line);border-radius:18px;padding:16px 8px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;text-align:center}
+.tile span{font-size:40px}
+.tile:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.y{background:var(--y)}.b{background:var(--b)}.g{background:var(--g)}.p{background:var(--p)}.c{background:var(--c)}.r{background:var(--r)}
+nav{display:flex;background:var(--bar);padding:8px 0}
+nav button{flex:1;background:none;border:0;border-right:1px solid var(--line);color:var(--mute);font:inherit;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;cursor:pointer}
+nav button:last-child{border:0}
+nav button b{font-size:22px}
+nav button.on{color:var(--ink);font-weight:800}
+.view{display:none}.view.on{display:block}
+.back{background:none;border:0;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:0 0 10px}
+h2{margin:0 0 10px;font-size:20px}
+.btn{background:var(--ink);color:var(--card);border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+.moods{display:flex;gap:8px;justify-content:space-between;margin:12px 0}
+.moods button{font-size:30px;background:var(--y);border:2px solid transparent;border-radius:14px;padding:8px;cursor:pointer}
+.moods button.on{border-color:var(--acc)}
+.log div{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.breath{width:140px;height:140px;border-radius:50%;background:var(--b);border:3px solid var(--ink);margin:20px auto;display:flex;align-items:center;justify-content:center;font-weight:800;transition:transform 4s ease-in-out}
+.chat{display:flex;flex-direction:column;gap:8px;min-height:240px;margin-bottom:10px}
+.msg{padding:9px 12px;border-radius:14px;max-width:85%;font-size:14px}
+.bot{background:var(--g);align-self:flex-start}.me{background:var(--b);align-self:flex-end}
+.row{display:flex;gap:8px}
+input,select{flex:1;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.card p{margin:4px 0 8px;color:var(--mute);font-size:14px}
+a.call{display:block;text-decoration:none;background:var(--r);color:var(--ink);border-radius:14px;padding:12px;margin-bottom:10px;font-weight:700}
+.note{color:var(--mute);font-size:13px}
+label{display:block;margin:10px 0 4px;font-weight:700;font-size:14px}
+.who{font-size:11px;color:var(--mute);margin-bottom:2px}.feed .msg{background:var(--p);align-self:flex-start}.feed .msg.mine{background:var(--b);align-self:flex-end}
+html{scroll-behavior:smooth}*{-webkit-tap-highlight-color:transparent}
+main{scroll-behavior:smooth}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes floaty{50%{transform:translateY(-5px) rotate(-5deg)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(232,71,95,.55)}100%{box-shadow:0 0 0 16px rgba(232,71,95,0)}}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bounce{40%{transform:scale(1.3)}70%{transform:scale(.94)}}
+@keyframes blink{50%{opacity:.35}}
+.view.on{animation:viewIn .35s ease backwards}
+#home.on .tile{animation:pop .55s cubic-bezier(.2,.9,.3,1.2) backwards}
+#home.on .tile:nth-child(1){animation-delay:.05s}#home.on .tile:nth-child(2){animation-delay:.12s}#home.on .tile:nth-child(3){animation-delay:.19s}#home.on .tile:nth-child(4){animation-delay:.26s}#home.on .tile:nth-child(5){animation-delay:.33s}#home.on .tile:nth-child(6){animation-delay:.40s}
+.tile{position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.tile:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(18,39,90,.18)}
+.tile:active{transform:scale(.95)}
+.tile span{transition:transform .3s ease}.tile:hover span{transform:scale(1.18) rotate(-6deg)}
+.tile.r::after{content:"";position:absolute;inset:0;border-radius:18px;animation:ring 2.2s ease-out 1s infinite;pointer-events:none}
+header .logo{animation:floaty 4s ease-in-out infinite}
+nav button{transition:color .2s,transform .2s}nav button b{transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+nav button.on b{transform:scale(1.25) translateY(-2px)}nav button:active{transform:scale(.92)}
+.btn{transition:transform .15s ease,opacity .2s}.btn:hover{opacity:.9}.btn:active{transform:scale(.95)}
+.back{transition:transform .2s}.back:hover{transform:translateX(-3px)}
+.moods button{transition:transform .2s,border-color .2s}.moods button:hover{transform:translateY(-3px)}
+.moods button.on{animation:bounce .45s ease}
+.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(18,39,90,.12)}
+.chat:not(.feed) .msg{animation:msgIn .3s ease backwards}
+.think{animation:blink 1s ease-in-out infinite}
+.log div{animation:msgIn .35s ease backwards}
+.breath{transition:transform 4s ease-in-out,box-shadow 4s ease-in-out;box-shadow:0 0 0 0 rgba(60,120,220,.25)}
+a.call{transition:transform .2s}a.call:hover{transform:translateX(4px)}a.call:active{transform:scale(.97)}
+input,select{transition:border-color .2s,box-shadow .2s}input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(232,71,95,.18)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone">
+<header><div class="logo">🧠</div><div><h1>Student Mental Well-Being</h1><p>Your well-being matters</p></div></header>
+<main>
+<section class="view on" id="home"><div class="grid">
+<button class="tile y" data-go="mood"><span>😊</span>Daily Mood Tracking</button>
+<button class="tile b" data-go="stress"><span>🧘</span>Stress Management</button>
+<button class="tile g" data-go="chat"><span>🤖</span>Support Chatbot</button>
+<button class="tile p" data-go="peer"><span>👥</span>Peer Support</button>
+<button class="tile c" data-go="counsel"><span>📅</span>Counselling</button>
+<button class="tile r" data-go="sos"><span>🚨</span>Emergency Help</button>
+</div></section>
+
+<section class="view" id="mood"><button class="back" data-go="home">‹ Home</button><h2>How are you feeling today?</h2>
+<div class="moods" id="moods"><button data-m="Great">😄</button><button data-m="Good">🙂</button><button data-m="Okay">😐</button><button data-m="Low">😔</button><button data-m="Stressed">😣</button></div>
+<input id="moodNote" placeholder="Add a short note (optional)"><p></p><button class="btn" id="saveMood">Save mood</button>
+<h2 style="margin-top:18px">Recent moods</h2><div class="log" id="moodLog"><p class="note">No moods saved yet. Pick one above.</p></div></section>
+
+<section class="view" id="stress"><button class="back" data-go="home">‹ Home</button><h2>Stress management</h2>
+<div class="card"><b>Box breathing</b><p>Breathe in for 4 seconds, then out for 4 seconds. Repeat for one minute.</p>
+<div class="breath" id="breath">Ready</div><div style="text-align:center"><button class="btn" id="bBtn">Start breathing</button></div></div>
+<div class="card"><b>Quick reset tips</b><p>Take a 5-minute walk. Drink water. Write down your next one task. Put your phone away for 20 minutes.</p></div></section>
+
+<section class="view" id="chat"><button class="back" data-go="home">‹ Home</button><h2>Support chatbot</h2>
+<div class="chat" id="chatBox"><div class="msg bot">Hi, I’m here to listen. What’s on your mind today?</div></div>
+<div class="row"><input id="chatIn" placeholder="Type a message"><button class="btn" id="chatSend">Send</button></div>
+<p class="note">This is a simple prototype bot, not a replacement for a counsellor.</p></section>
+
+<section class="view" id="peer"><button class="back" data-go="home">‹ Home</button><h2>Peer support</h2>
+<label for="grp">Choose a group</label><select id="grp"><option>Exam stress circle</option><option>Homesick and hostel life</option><option>Placement anxiety</option></select>
+<div class="chat feed" id="feed" style="margin-top:12px"><p class="note">Loading group…</p></div>
+<div class="row"><input id="pIn" maxlength="300" placeholder="Share something kind or helpful"><button class="btn" id="pSend">Post</button></div>
+<p class="note" id="pNote">You post as an anonymous name. Be kind and don’t share personal details.</p></section>
+
+<section class="view" id="counsel"><button class="back" data-go="home">‹ Home</button><h2>Book counselling</h2>
+<label for="cDate">Date</label><input type="date" id="cDate">
+<label for="cTime">Time slot</label><select id="cTime"><option>10:00 AM</option><option>11:30 AM</option><option>2:00 PM</option><option>4:00 PM</option></select>
+<label for="cMode">Mode</label><select id="cMode"><option>In person</option><option>Online</option></select>
+<p></p><button class="btn" id="book">Book session</button><p class="note" id="bookMsg"></p></section>
+
+<section class="view" id="sos"><button class="back" data-go="home">‹ Home</button><h2>Emergency help</h2>
+<p>If you or a friend is in danger or thinking of self-harm, call now. You don’t have to handle this alone.</p>
+<a class="call" href="tel:112">📞 Emergency services: 112</a>
+<a class="call" href="tel:14416">📞 Tele-MANAS (India, 24/7): 14416</a>
+<a class="call" href="tel:18008914416">📞 Tele-MANAS toll-free: 1800-891-4416</a>
+<p class="note">Also tell a trusted friend, warden or faculty member where you are.</p></section>
+
+<section class="view" id="profile"><h2>Profile</h2><div class="card"><b>Student</b><p>CSE (AI &amp; ML), CMRIT</p></div><div class="card"><b>Mood entries saved</b><p id="pCount">0</p></div></section>
+
+<section class="view" id="settings"><h2>Settings</h2>
+<div class="card"><b>Appearance</b><p>Switch between light and dark.</p><button class="btn" id="theme">Toggle dark mode</button></div>
+<div class="card"><b>Sound</b><p>Soft taps, chimes and breathing tones.</p><button class="btn" id="sndBtn">Sound: on</button></div></section>
+
+<section class="view" id="logout"><h2>Logged out</h2><p>You’ve been signed out of this session.</p><button class="btn" data-go="home">Sign back in</button></section>
+</main>
+<nav>
+<button class="on" data-go="home"><b>🏠</b>Home</button>
+<button data-go="profile"><b>👤</b>Profile</button>
+<button data-go="settings"><b>⚙️</b>Settings</button>
+<button data-go="logout"><b>🚪</b>Logout</button>
+</nav>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let moods=[];
+try{moods=JSON.parse(localStorage.getItem('moods')||'[]')}catch(e){}
+function go(id){$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));$('main').scrollTop=0;if(id==='profile')$('#pCount').textContent=moods.length}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
+let sel='';
+$$('#moods button').forEach(b=>b.onclick=()=>{sel=b.dataset.m;$$('#moods button').forEach(x=>x.classList.toggle('on',x===b))});
+function render(){const l=$('#moodLog');if(!moods.length)return;l.innerHTML=moods.slice(-5).reverse().map(m=>`<div>${m.e} <b>${m.m}</b> – ${m.d}${m.n?': '+m.n.replace(/</g,'&lt;'):''}</div>`).join('')}
+$('#saveMood').onclick=()=>{if(!sel){alert&&0;$('#moodLog').innerHTML='<p class="note">Pick a mood first.</p>';return}
+const e=$(`#moods [data-m="${sel}"]`).textContent;moods.push({m:sel,e,n:$('#moodNote').value,d:new Date().toLocaleDateString()});
+try{localStorage.setItem('moods',JSON.stringify(moods))}catch(x){}
+$('#moodNote').value='';render()};
+render();
+let bt=null,on=false;
+$('#bBtn').onclick=()=>{const b=$('#breath');if(on){clearInterval(bt);on=false;b.textContent='Ready';b.style.transform='';b.style.boxShadow='';$('#bBtn').textContent='Start breathing';return}
+on=true;$('#bBtn').textContent='Stop';let inh=true;const step=()=>{b.textContent=inh?'Breathe in':'Breathe out';b.style.transform=inh?'scale(1.4)':'scale(1)';b.style.boxShadow=inh?'0 0 0 22px rgba(60,120,220,.18)':'0 0 0 0 rgba(60,120,220,.25)';inh=!inh};step();bt=setInterval(step,4000)};
+const replies=[[/exam|study|test/,'Exams can feel heavy. Try splitting your syllabus into small daily chunks, with short breaks in between.'],[/sad|low|down|lonely/,'I’m sorry you’re feeling this way. Talking to someone helps, so consider the Peer Support or Counselling tiles.'],[/stress|anxi|worr|panic/,'Let’s slow down together. Open Stress Management and try one minute of box breathing.'],[/sleep|tired/,'Try keeping a fixed sleep time and leaving your phone away from the bed for the last 30 minutes.'],[/die|suicid|hurt myself|end it/,'I’m really concerned about you. Please open Emergency Help now and call Tele-MANAS at 14416 or 112.']];
+function send(){const i=$('#chatIn'),t=i.value.trim();if(!t)return;const box=$('#chatBox');const m=document.createElement('div');m.className='msg me';m.textContent=t;box.appendChild(m);i.value='';
+const r=(replies.find(x=>x[0].test(t.toLowerCase()))||[0,'Thanks for sharing. Tell me more about how that feels.'])[1];
+setTimeout(()=>{const b=document.createElement('div');b.className='msg bot';b.textContent=r;box.appendChild(b)},500)}
+$('#chatSend').onclick=send;$('#chatIn').onkeydown=e=>{if(e.key==='Enter')send()};
+$$('.join').forEach(b=>b.onclick=()=>{b.textContent='Joined ✓';b.disabled=true});
+$('#book').onclick=()=>{const d=$('#cDate').value;$('#bookMsg').textContent=d?`Booked: ${d}, ${$('#cTime').value} (${$('#cMode').value}). A counsellor will confirm.`:'Choose a date to book.'};
+$('#theme').onclick=()=>{const r=document.documentElement;const dark=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0b1226';r.setAttribute('data-theme',dark?'light':'dark')};
+/* ---- AI chatbot + live peer groups (server version) ---- */
+let hist=[],busy=false,last='';
+function addMsg(cls,t){const m=document.createElement('div');m.className='msg '+cls+(t==='Thinking…'?' think':'');m.textContent=t;$('#chatBox').appendChild(m);m.scrollIntoView({block:'end'});return m}
+async function aiSend(){const i=$('#chatIn'),t=i.value.trim();if(!t||busy)return;
+i.value='';addMsg('me',t);hist.push({role:'user',content:t});if(hist.length>12)hist=hist.slice(-12);
+const b=addMsg('bot','Thinking…');busy=true;
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})});const d=await r.json();if(!r.ok)throw new Error(d.error);b.textContent=d.text;hist.push({role:'assistant',content:d.text})}
+catch(e){b.textContent='The AI is unavailable right now. If you need help, open Emergency Help.';hist.pop()}
+busy=false}
+$('#chatSend').onclick=aiSend;$('#chatIn').onkeydown=e=>{if(e.key==='Enter')aiSend()};
+let alias='Student';try{alias=localStorage.getItem('alias')||('Student-'+Math.floor(1000+Math.random()*9000));localStorage.setItem('alias',alias)}catch(e){alias='Student-'+Math.floor(1000+Math.random()*9000)}
+function renderFeed(rows){const feed=$('#feed');feed.textContent='';
+if(!rows.length){const p=document.createElement('p');p.className='note';p.textContent='No posts yet. Start the conversation.';feed.appendChild(p);return}
+rows.forEach(r=>{const m=document.createElement('div');m.className='msg'+(r.alias===alias?' mine':'');const w=document.createElement('div');w.className='who';w.textContent=r.alias===alias?'You':r.alias;const x=document.createElement('div');x.textContent=r.text;m.append(w,x);feed.appendChild(m)});feed.lastChild.scrollIntoView({block:'end'})}
+async function loadGroup(){try{const r=await fetch('/api/posts?group='+encodeURIComponent($('#grp').value));const rows=await r.json();const k=JSON.stringify(rows);if(k!==last){last=k;renderFeed(rows)}}catch(e){$('#feed').textContent='Could not load this group.'}}
+async function post(){const i=$('#pIn'),t=i.value.trim();if(!t)return;i.value='';
+try{await fetch('/api/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({group:$('#grp').value,text:t,alias})});loadGroup()}catch(e){$('#pNote').textContent='Could not post. Try again.'}}
+$('#pSend').onclick=post;$('#pIn').onkeydown=e=>{if(e.key==='Enter')post()};$('#grp').onchange=()=>{last='';loadGroup()};
+setInterval(()=>{if($('#peer').classList.contains('on'))loadGroup()},4000);loadGroup();
+new MutationObserver(ms=>ms.forEach(m=>{const t=m.target.nodeType===3?m.target.parentNode:m.target;if(t.classList&&t.classList.contains('think')&&t.textContent!=='Thinking…'){t.classList.remove('think');S.recv()}})).observe($('#chatBox'),{subtree:true,childList:true,characterData:true});
+/* ---- sounds (Web Audio, no files) ---- */
+let snd=true,AC=null;try{snd=localStorage.getItem('snd')!=='0'}catch(e){}
+function tone(f,d,type,v,when){if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(when||0);o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||.06,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const S={tap:()=>tone(520,.08,'triangle',.05),nav:()=>{tone(440,.08,'sine',.06);tone(660,.1,'sine',.05,.06)},ok:()=>[523,659,784].forEach((f,i)=>tone(f,.28,'sine',.07,i*.09)),recv:()=>{tone(600,.09,'sine',.06);tone(900,.12,'sine',.05,.08)},inh:()=>tone(330,1.4,'sine',.06),exh:()=>tone(220,1.4,'sine',.06),sos:()=>{tone(880,.15,'square',.035);tone(660,.15,'square',.035,.18)}};
+document.addEventListener('click',e=>{const t=e.target.closest('button,a.call');if(!t)return;
+if(t.id==='sndBtn'){snd=!snd;try{localStorage.setItem('snd',snd?'1':'0')}catch(x){}t.textContent='Sound: '+(snd?'on':'off');S.tap();return}
+if(t.id==='saveMood'&&sel){S.ok();return}
+if(t.id==='book'){setTimeout(()=>{if(/^Booked/.test($('#bookMsg').textContent))S.ok()},0);return}
+if(t.dataset.go==='sos'){S.sos();return}
+if(t.dataset.go)S.nav();else S.tap()},true);
+new MutationObserver(()=>{const x=$('#breath').textContent;if(x==='Breathe in')S.inh();else if(x==='Breathe out')S.exh()}).observe($('#breath'),{childList:true,characterData:true,subtree:true});
+</script>
+</body>
+</html>
