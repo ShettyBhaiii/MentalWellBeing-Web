@@ -28,7 +28,7 @@ app.post('/api/chat', async (req, res) => {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM }] },
         contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
-        generationConfig: { maxOutputTokens: 400 }
+        generationConfig: { maxOutputTokens: 4096 }
       })
     });
     const data = await r.json();
